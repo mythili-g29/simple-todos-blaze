@@ -1,0 +1,91 @@
+<body>
+  {{> mainContainer }}
+</body>
+
+<template name="mainContainer">
+  <div class="app">
+
+    <!-- HEADER -->
+    <header>
+      <div class="app-bar">
+        <div class="app-header">
+          <h1>📝️ To Do List {{incompleteCount}}</h1>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <div class="main">
+
+      {{#if isUserLogged}}
+
+        <!-- USER / LOGOUT -->
+        <div class="user">
+          {{getUser.username}} 🚪
+        </div>
+
+        <!-- FORM -->
+        <form class="task-form">
+
+          <!-- TASK INPUT -->
+          <input type="text" name="text" placeholder="Type to add new tasks" />
+
+          <!-- ✅ CATEGORY DROPDOWN ADDED -->
+          <select name="category">
+            <option value="Work">Work</option>
+            <option value="Personal">Personal</option>
+            <option value="Study">Study</option>
+            <option value="Urgent">Urgent</option>
+          </select>
+
+          <button type="submit">Add Task</button>
+
+        </form>
+
+        <!-- FILTER BUTTON -->
+        <div class="filter">
+          <button id="hide-completed-button">
+            {{#if hideCompleted}}
+              Show All
+            {{else}}
+              Hide Completed
+            {{/if}}
+          </button>
+        </div>
+
+        <!-- TASK LIST -->
+        <ul class="tasks">
+          {{#each tasks}}
+            {{> task}}
+          {{/each}}
+        </ul>
+
+      {{else}}
+
+        <!-- LOGIN -->
+        {{> login }}
+
+      {{/if}}
+
+    </div>
+  </div>
+</template>
+
+<!-- LOGIN -->
+<template name="login">
+  <form class="login-form">
+    <div>
+      <label for="username">Username</label>
+      <input type="text" name="username" placeholder="Username" required />
+    </div>
+
+    <div>
+      <label for="password">Password</label>
+      <input type="password" name="password" placeholder="Password" required />
+    </div>
+
+    <div>
+      <button type="submit">Log In</button>
+    </div>
+  </form>
+</template>

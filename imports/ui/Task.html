@@ -1,0 +1,16 @@
+<template name="task">
+  <li>
+
+    <input type="checkbox" class="toggle-checked" checked={{isChecked}} />
+
+    <span class="text">{{text}}</span>
+
+    <!-- IMPORTANT FIX -->
+    <span class="category {{category}}">
+      {{category}}
+    </span>
+
+    <button class="delete">×</button>
+
+  </li>
+</template>
